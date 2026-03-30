@@ -1,0 +1,51 @@
+{
+  "name": "sophtron-mcp",
+  "version": "1.0.0",
+  "description": "Sophtron MCP server for Claude Desktop — query bank accounts and transactions via Sophtron's financial data API",
+  "license": "MIT",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "sophtron-mcp": "dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsup && npm run build:ui",
+    "build:ui": "cross-env INPUT=src/ui/connect-bank.html vite build && cross-env INPUT=src/ui/manage-accounts.html vite build",
+    "dev": "npx tsx src/index.ts",
+    "start": "node dist/index.js",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/ext-apps": "^1.2.0",
+    "@modelcontextprotocol/sdk": "^1.27.0",
+    "axios": "^1.9.0",
+    "zod": "^3.22.4"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.3",
+    "cross-env": "^10.1.0",
+    "tsup": "^8.5.0",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.3",
+    "vite": "^7.3.1",
+    "vite-plugin-singlefile": "^2.3.0",
+    "vitest": "^4.0.18"
+  },
+  "tsup": {
+    "entry": [
+      "src/index.ts"
+    ],
+    "format": [
+      "esm"
+    ],
+    "dts": true,
+    "clean": false,
+    "outDir": "dist",
+    "external": []
+  }
+}
